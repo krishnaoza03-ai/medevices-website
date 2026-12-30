@@ -314,7 +314,7 @@
     <section class="clients-section" id="clients">
       <div class="container">
         <div class="section-header center" style="margin-bottom:0;">
-          <div class="eyebrow"><span class="dot"></span> 66+ Verified Installations &middot;</div>
+          <div class="eyebrow"><span class="dot"></span> 66+ Verified Installations &middot; www.medevices.in</div>
           <h2>Our Hospital Clients &amp; Partners</h2>
           <p>Hover to pause or click to view the complete installed register of hospitals across India &amp; East Africa.</p>
         </div>
@@ -437,6 +437,7 @@
             <input type="hidden" name="_subject" value="New MeDevices Website Inquiry" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="https://www.medevices.in/?sent=1#contact" />
             <input type="text" name="_honey" style="display:none;" tabindex="-1" autocomplete="off" />
             <div class="calc-row">
               <div class="field">
@@ -469,7 +470,10 @@
               <textarea id="hMsg" name="Project Details" rows="3" placeholder="Bed count, number of OTs, CSSD throughput, or daily laundry load (kg)..."></textarea>
             </div>
             <button type="submit" class="btn btn-green" id="homeSubmitBtn" style="width:100%;">Submit Project Inquiry</button>
-            <p style="margin:0.15rem 0 0;font-size:0.76rem;color:var(--ink-soft);text-align:center;">Inquiries are sent directly to <strong>medevices2018@gmail.com</strong></p>
+            <p style="margin:0.2rem 0 0;font-size:0.76rem;color:var(--ink-soft);text-align:center;">
+              Inquiries go to <strong>medevices2018@gmail.com</strong> &middot;
+              <a href="mailto:medevices2018@gmail.com?subject=MeDevices%20Inquiry" style="color:var(--brand-green-dark);font-weight:600;text-decoration:underline;">Email directly</a>
+            </p>
           </form>
 
           <div class="form-success" id="homeFormSuccess" role="status">
@@ -540,39 +544,19 @@
         var o = nl.classList.toggle('open');
         t.setAttribute('aria-expanded', o ? 'true' : 'false');
       });
+      // Native POST submission to FormSubmit (no hanging fetch/CORS); show banner after redirect back with ?sent=1
       var f = document.getElementById('homeInquiryForm'), s = document.getElementById('homeFormSuccess'), btn = document.getElementById('homeSubmitBtn');
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var origText = btn.textContent;
+      if (window.location.search.indexOf('sent=1') !== -1) {
+        s.innerHTML = '<strong>Inquiry sent!</strong> Thank you — your request has been delivered to <strong>medevices2018@gmail.com</strong>. Our team will reply shortly.';
+        s.classList.add('visible');
+      }
+      f.addEventListener('submit', function () {
         btn.disabled = true;
-        btn.textContent = 'Sending...';
-        var payload = {};
-        var fd = new FormData(f);
-        fd.forEach(function (v, k) { payload[k] = v; });
-        fetch('https://formsubmit.co/ajax/medevices2018@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (res) {
-          if (!res.ok) throw new Error('Network response was not ok');
-          s.innerHTML = '<strong>Inquiry sent!</strong> Thank you — your request has been submitted to <strong>medevices2018@gmail.com</strong>. Our MeDevices team will reply shortly.';
-          s.classList.add('visible');
-          f.reset();
-        }).catch(function () {
-          var subject = encodeURIComponent('MeDevices Inquiry: ' + (payload['Primary Division'] || 'General'));
-          var body = encodeURIComponent(
-            'Name: ' + (payload['Full Name'] || '') + '\n' +
-            'Hospital: ' + (payload['Hospital / Organization'] || '') + '\n' +
-            'Email: ' + (payload['Work Email'] || '') + '\n' +
-            'Division: ' + (payload['Primary Division'] || '') + '\n\n' +
-            (payload['Project Details'] || '')
-          );
-          s.innerHTML = '<strong>Could not send automatically.</strong> <a href="mailto:medevices2018@gmail.com?subject=' + subject + '&body=' + body + '" style="text-decoration:underline;font-weight:700;">Click here to email medevices2018@gmail.com directly</a>.';
-          s.classList.add('visible');
-        }).then(function () {
+        btn.textContent = 'Submitting...';
+        setTimeout(function () {
           btn.disabled = false;
-          btn.textContent = origText;
-        });
+          btn.textContent = 'Submit Project Inquiry';
+        }, 8000);
       });
     })();
   </script>

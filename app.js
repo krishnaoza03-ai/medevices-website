@@ -565,42 +565,22 @@
     }
   });
 
+  // Native POST submission to FormSubmit (reliable activation & delivery, no hanging fetch)
   var inquiryForm = document.getElementById('inquiryForm');
   var formSuccess = document.getElementById('formSuccess');
   var mgpsSubmitBtn = document.getElementById('mgpsSubmitBtn');
-  if (inquiryForm) {
-    inquiryForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var origText = mgpsSubmitBtn ? mgpsSubmitBtn.textContent : 'Submit';
-      if (mgpsSubmitBtn) { mgpsSubmitBtn.disabled = true; mgpsSubmitBtn.textContent = 'Sending...'; }
-      var payload = {};
-      var fd = new FormData(inquiryForm);
-      fd.forEach(function (v, k) { payload[k] = v; });
-      fetch('https://formsubmit.co/ajax/medevices2018@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Network response was not ok');
-        formSuccess.innerHTML = '<strong>Inquiry sent!</strong> Thank you — your MGPS request has been submitted to <strong>medevices2018@gmail.com</strong>.';
-        formSuccess.classList.add('visible');
-        inquiryForm.reset();
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }).catch(function () {
-        var subject = encodeURIComponent('MeDevices MGPS Inquiry: ' + (payload['Hospital / Organization'] || 'New Project'));
-        var body = encodeURIComponent(
-          'Name: ' + (payload['Full Name'] || '') + '\n' +
-          'Hospital: ' + (payload['Hospital / Organization'] || '') + '\n' +
-          'Email: ' + (payload['Work Email'] || '') + '\n' +
-          'Beds: ' + (payload['Total Bed Capacity'] || '') + '\n' +
-          'Scope: ' + (payload['Project Scope'] || '') + '\n\n' +
-          (payload['Notes / Gas Requirements'] || '')
-        );
-        formSuccess.innerHTML = '<strong>Could not send automatically.</strong> <a href="mailto:medevices2018@gmail.com?subject=' + subject + '&body=' + body + '" style="text-decoration:underline;font-weight:700;">Click here to email medevices2018@gmail.com directly</a>.';
-        formSuccess.classList.add('visible');
-      }).then(function () {
-        if (mgpsSubmitBtn) { mgpsSubmitBtn.disabled = false; mgpsSubmitBtn.textContent = origText; }
-      });
+  if (formSuccess && window.location.search.indexOf('sent=1') !== -1) {
+    formSuccess.innerHTML = '<strong>Inquiry sent!</strong> Thank you — your MGPS inquiry has been delivered to <strong>medevices2018@gmail.com</strong>.';
+    formSuccess.classList.add('visible');
+  }
+  if (inquiryForm && mgpsSubmitBtn) {
+    inquiryForm.addEventListener('submit', function () {
+      mgpsSubmitBtn.disabled = true;
+      mgpsSubmitBtn.textContent = 'Submitting...';
+      setTimeout(function () {
+        mgpsSubmitBtn.disabled = false;
+        mgpsSubmitBtn.textContent = 'Submit Engineering Inquiry';
+      }, 8000);
     });
   }
 
