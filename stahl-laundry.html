@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeDevices — STAHL Hospital Barrier Laundry Systems</title>
+  <meta name="description" content="MeDevices delivers German-engineered STAHL hospital barrier laundry systems featuring DIVIMAT pass-through washer-extractors, ATOLL high-speed washers, industrial tumble dryers, and flatwork rotary ironers compliant with EN 14065 RABC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MeDevices Home">
+        <img src="assets/medevices-logo.jpg" alt="MeDevices Logo" class="brand-logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="mgps.html">MGPS</a>
+        <a href="modular-or.html">Modular OR</a>
+        <a href="cssd.html">CSSD</a>
+        <a href="stahl-laundry.html" class="nav-active">Stahl Laundry</a>
+        <a href="clients.html">Clients</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#divisions" class="btn btn-outline btn-sm">All Divisions</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero with Real Natural Barrier Laundry Visual -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> / <span>STAHL Hospital Laundry</span></div>
+          <div class="eyebrow"><span class="dot"></span> Division 04 &middot; German Engineering &middot; EN 14065 RABC</div>
+          <h1>STAHL Hospital Laundry, <span class="grad">Certified Barrier Hygiene.</span></h1>
+          <p class="hero-lead">
+            <strong>MeDevices</strong> supplies and installs <strong>STAHL</strong> commercial &amp; hospital laundry systems built for absolute infection control—featuring <strong>DIVIMAT</strong> pass-through barrier washer-extractors, <strong>ATOLL</strong> high-speed washers, energy-saving tumble dryers, and high-temperature flatwork rotary ironers.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#laundry-model" class="btn btn-primary">Open Live Working Model &darr;</a>
+            <a href="#laundry-sizer" class="btn btn-outline">Quick Linen Load Estimator</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-card" style="aspect-ratio:16/10.5;">
+          <img src="assets/stahl-laundry-room.jpg" alt="STAHL hospital barrier laundry room with stainless pass-through washer-extractors, dryers, and rotary ironer" />
+          <div class="hero-visual-overlay">
+            <div class="hero-hud-top">
+              <span class="hud-tag">AISI 304 Stainless Steel</span>
+              <span class="hud-tag hud-live">&bull; EN 14065 RABC</span>
+            </div>
+            <div class="hero-hud-bottom">
+              <div>
+                <h3>Barrier Partition Separation</h3>
+                <p>Soiled Intake (Left) &rarr; Clean Unloading &amp; Ironing (Right)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Working Model (DIVIMAT Barrier Laundry) -->
+    <section class="section" id="laundry-model">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow eyebrow-light"><span class="dot"></span> Interactive Working Model</div>
+          <h2>STAHL Barrier Laundry Live Process</h2>
+          <p>Toggle stages or press <strong>Run Cycle</strong> to watch contaminated hospital textiles pass through the DIVIMAT wall barrier, thermal disinfection, tumble drying, and high-temperature flatwork ironing.</p>
+        </div>
+
+        <div class="model-shell">
+          <div class="model-toolbar">
+            <div class="model-title-mono"><span class="gas-swatch swatch-vac"></span> STAHL // DIVIMAT BARRIER WORKING MODEL</div>
+            <div class="model-tabs" id="stahlTabs">
+              <button type="button" class="ctrl-btn active" data-stage="soiled">1. Soiled Intake</button>
+              <button type="button" class="ctrl-btn" data-stage="barrier">2. DIVIMAT Wash</button>
+              <button type="button" class="ctrl-btn" data-stage="dryer">3. Tumble Dryer</button>
+              <button type="button" class="ctrl-btn" data-stage="ironer">4. Rotary Ironer</button>
+              <button type="button" class="ctrl-btn" id="btnRunLaundry">&#9654; Auto Cycle</button>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <div class="model-canvas">
+              <svg id="stahlSvg" viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated working model of a STAHL barrier hospital laundry room">
+                <rect width="840" height="420" fill="#f8fafc"/>
+
+                <!-- Soiled Side (Left) -->
+                <rect id="st-soiled" x="24" y="40" width="248" height="320" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+                <text x="148" y="66" text-anchor="middle" fill="#9a3412" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">SOILED / DIRTY SIDE</text>
+                <text x="148" y="82" text-anchor="middle" fill="#c2410c" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">NEGATIVE PRESSURE &middot; SORTING</text>
+
+                <!-- Soiled Linen Trolley -->
+                <g class="linen-move">
+                  <rect x="48" y="182" width="76" height="68" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+                  <rect x="54" y="170" width="64" height="14" rx="5" fill="#fb923c" opacity="0.85"/>
+                  <text x="86" y="218" text-anchor="middle" fill="#7c2d12" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700">SOILED</text>
+                  <text x="86" y="229" text-anchor="middle" fill="#7c2d12" font-family="JetBrains Mono, monospace" font-size="6.8">LINEN</text>
+                </g>
+
+                <!-- Clean Hygiene Side (Right) -->
+                <rect id="st-clean" x="296" y="40" width="520" height="320" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+                <text x="556" y="66" text-anchor="middle" fill="#14532d" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">CLEAN HYGIENE SIDE</text>
+                <text x="556" y="82" text-anchor="middle" fill="#15803d" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">POSITIVE PRESSURE &middot; RABC EN 14065 DISINFECTION ZONE</text>
+
+                <!-- PHYSICAL HYGIENIC BARRIER WALL -->
+                <rect x="272" y="30" width="24" height="340" fill="#0a1f44"/>
+                <text x="284" y="80" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="6.1" font-weight="700" transform="rotate(-90 284 80)">BARRIER WALL</text>
+
+                <!-- DIVIMAT Pass-Through Barrier Washer -->
+                <g id="st-barrier">
+                  <rect x="220" y="128" width="128" height="148" rx="10" fill="#cbd5e1" stroke="#0a1f44" stroke-width="2.6"/>
+                  <rect x="234" y="140" width="100" height="22" rx="4" fill="#0a1f44"/>
+                  <text x="284" y="154.5" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">DIVIMAT &middot; 90&deg;C</text>
+                  <circle cx="284" cy="212" r="40" fill="#0f172a" stroke="#475569" stroke-width="5"/>
+                  <g class="drum-spin" id="washerDrum">
+                    <circle cx="284" cy="212" r="30" fill="#0284c7" opacity="0.45"/>
+                    <path d="M284 184v56 M256 212h56 M264 192l40 40" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="284" cy="212" r="6" fill="#ffffff"/>
+                  <rect x="231" y="282" width="106" height="29" rx="5" fill="#ffffff" stroke="#0a1f44" stroke-width="1.1"/>
+                  <text x="284" y="294.5" text-anchor="middle" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">BARRIER WASHER</text>
+                  <text x="284" y="306" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.8">14&ndash;200 kg &middot; SS 304</text>
+                </g>
+
+                <!-- Industrial Tumble Dryer -->
+                <g id="st-dryer">
+                  <rect x="404" y="142" width="114" height="134" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+                  <rect x="418" y="154" width="86" height="18" rx="3" fill="#334155"/>
+                  <text x="461" y="166" text-anchor="middle" fill="#fef08a" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700">MOISTURE CTRL</text>
+                  <circle cx="461" cy="216" r="34" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+                  <g class="drum-spin" id="dryerDrum">
+                    <path d="M461 186v60 M431 216h60" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                  <text x="461" y="294" text-anchor="middle" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">TUMBLE DRYER</text>
+                  <text x="461" y="306" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.8">Reversing Drum</text>
+                </g>
+
+                <!-- High-Temp Flatwork Rotary Ironer -->
+                <g id="st-ironer">
+                  <rect x="562" y="160" width="150" height="116" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+                  <rect x="578" y="148" width="118" height="12" rx="3" fill="#d97706"/>
+                  <g class="drum-spin" id="ironerR1">
+                    <circle cx="606" cy="212" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="3.5"/>
+                    <path d="M606 190v44 M584 212h44" stroke="#b45309" stroke-width="2"/>
+                  </g>
+                  <g class="drum-spin" id="ironerR2">
+                    <circle cx="668" cy="212" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="3.5"/>
+                    <path d="M668 190v44 M646 212h44" stroke="#b45309" stroke-width="2"/>
+                  </g>
+                  <!-- Pressed Crisp White Sheet Output -->
+                  <rect x="574" y="242" width="126" height="16" rx="2" fill="#ffffff" stroke="#94a3b8"/>
+                  <text x="637" y="294" text-anchor="middle" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">ROTARY IRONER</text>
+                  <text x="637" y="306" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.8">Thermal Finish</text>
+                </g>
+
+                <!-- Clean Folded Dispatch Trolley -->
+                <g transform="translate(734,190)">
+                  <rect x="0" y="10" width="64" height="66" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+                  <rect x="8" y="18" width="48" height="10" rx="2" fill="#e2e8f0"/>
+                  <rect x="8" y="32" width="48" height="10" rx="2" fill="#f1f5f9"/>
+                  <rect x="8" y="46" width="48" height="10" rx="2" fill="#e2e8f0"/>
+                  <text x="32" y="92" text-anchor="middle" fill="#166534" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">CLEAN OUT</text>
+                </g>
+
+                <!-- Animated Process Flow Track -->
+                <line x1="60" y1="334" x2="778" y2="334" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+                <line x1="60" y1="334" x2="778" y2="334" stroke="#16a34a" stroke-width="4" stroke-dasharray="12 12" class="flow-forward" stroke-linecap="round"/>
+
+                <rect x="24" y="376" width="792" height="28" rx="6" fill="#0a1f44"/>
+                <text x="420" y="394" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700">GERMAN STAHL BARRIER LAUNDRY WORKFLOW &middot; ZERO CROSS-CONTAMINATION &middot; EN 14065 RABC</text>
+              </svg>
+            </div>
+
+            <aside class="model-side">
+              <span class="zone-pill zone-dirty" id="stTag">Stage 1 · Soiled Side</span>
+              <h3 id="stTitle">Soiled Linen Intake &amp; Sorting</h3>
+              <p id="stDesc">Contaminated hospital sheets, OT drapes, and gowns enter exclusively into the negative-pressure Dirty Side. Items are weighed, sorted by fabric/soil level, and loaded directly into the front door of the DIVIMAT barrier washer.</p>
+              <ul class="spec-kv-list" id="stSpecs">
+                <li><span>Zone Pressure</span><strong>Negative</strong></li>
+                <li><span>Separation</span><strong>Full Partition Wall</strong></li>
+                <li><span>Handling</span><strong>Color-Coded Bags</strong></li>
+                <li><span>Safety Std.</span><strong>EN 14065 RABC</strong></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAHL Equipment Lineup -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header center">
+          <div class="eyebrow eyebrow-light"><span class="dot"></span> STAHL Machine Portfolio</div>
+          <h2>Hospital-Grade Laundry Equipment</h2>
+        </div>
+
+        <div class="feature-grid-4">
+          <div class="info-card">
+            <span class="zone-pill zone-navy">Barrier Series</span>
+            <h3>DIVIMAT Washer-Extractors</h3>
+            <p>Two-door pass-through AISI 304 stainless barrier washers (14–200 kg) built straight into the hygiene wall with thermal disinfection logging.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-clean">High-Speed Series</span>
+            <h3>ATOLL Washer-Extractors</h3>
+            <p>Freestanding soft-mount washers (6–115 kg) featuring high-G extraction to cut drying time, plus programmable hospital wash recipes.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-sterile">Drying Tech</span>
+            <h3>Industrial Tumble Dryers</h3>
+            <p>Reversing drum dryers with residual moisture sensors, lint recovery, and energy-optimized electric, gas, or steam heating.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-navy">Finishing</span>
+            <h3>Flatwork Rotary Ironers</h3>
+            <p>High-temperature chest/roller ironers pressing and thermally sanitizing hospital bedsheets, pillowcases, and surgical linens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Online Hospital Laundry Load Estimator (Inputs + Final Output Only) -->
+    <section class="estimator-section" id="laundry-sizer">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header center">
+          <div class="eyebrow"><span class="dot"></span> Online Laundry Sizing</div>
+          <h2>Hospital Daily Linen Capacity Preview</h2>
+          <p>Enter your hospital bed count to preview estimated daily linen load and recommended STAHL barrier washer capacity.</p>
+        </div>
+
+        <div class="est-sheet-card">
+          <div class="est-sheet-head">
+            <div class="est-sheet-title"><span class="gas-swatch swatch-vac"></span> Quick Laundry Requirement</div>
+            <div class="est-sheet-meta">Indicative Sizing</div>
+          </div>
+          <table class="est-table">
+            <thead>
+              <tr>
+                <th>Hospital Parameter</th>
+                <th class="num">Input</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="est-area-name">Total Hospital Beds</td>
+                <td class="num"><input type="number" class="est-qty-input" id="ldBeds" min="10" max="2000" value="150" /></td>
+              </tr>
+              <tr>
+                <td class="est-area-name">Daily Shifts Operated</td>
+                <td class="num">
+                  <select id="ldShifts" class="est-qty-input" style="width:168px;text-align:left;">
+                    <option value="1">1 Shift (8 hr)</option>
+                    <option value="2" selected>2 Shifts (16 hr)</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Estimated Daily Linen Load</td>
+                <td class="num est-total-flow" id="ldDailyKg">600 kg / day</td>
+              </tr>
+              <tr>
+                <td>Suggested STAHL Barrier Setup</td>
+                <td class="num est-total-flow" id="ldMachine">2 &times; 60 kg DIVIMAT</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="contact">
+      <div class="container" style="text-align:center;max-width:680px;">
+        <div class="eyebrow eyebrow-light"><span class="dot"></span> Plan Your Hospital Laundry</div>
+        <h2 style="font-family:var(--font-display);color:var(--brand-navy);margin:0 0 0.75rem;">Ready to Build a STAHL Barrier Laundry?</h2>
+        <p style="color:var(--ink-muted);margin:0 0 1.5rem;">Share your bed count and available floor area—MeDevices provides full machine layouts, steam/drainage schedules, and installation.</p>
+        <div style="display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap;">
+          <a href="index.html#contact" class="btn btn-green">Request Laundry Proposal</a>
+          <a href="mgps.html" class="btn btn-outline">Back to MGPS Module</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-footer-badge" style="margin-bottom:0.9rem;"><img src="assets/medevices-logo.jpg" alt="MeDevices Logo" /></div>
+          <p style="font-size:0.83rem;line-height:1.55;margin:0;">Turnkey hospital engineering for MGPS, Modular OR, CSSD, and STAHL Barrier Laundry.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Divisions</h4>
+          <ul>
+            <li><a href="mgps.html">MGPS (HTM 02-01)</a></li>
+            <li><a href="modular-or.html">Modular OR</a></li>
+            <li><a href="cssd.html">CSSD Department</a></li>
+            <li><a href="stahl-laundry.html">STAHL Laundry</a></li>
+            <li><a href="clients.html">Clients &amp; Projects</a></li>
+            <li><a href="blog.html">Blog &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Laundry Portfolio</h4>
+          <ul>
+            <li>DIVIMAT Barrier Washers</li>
+            <li>ATOLL Washer-Extractors</li>
+            <li>Industrial Tumble Dryers</li>
+            <li>Flatwork Rotary Ironers</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Portal Home</a></li>
+            <li><a href="#laundry-model">Working Model</a></li>
+            <li><a href="#laundry-sizer">Capacity Preview</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MeDevices. All rights reserved.</span>
+        <span>EN 14065 RABC aligned hospital laundry reference visualization.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STAGES = {
+        soiled: {
+          tag: 'Stage 1 · Soiled Side', cls: 'zone-pill zone-dirty',
+          title: 'Soiled Linen Intake & Sorting',
+          desc: 'Contaminated hospital sheets, OT drapes, and gowns enter exclusively into the negative-pressure Dirty Side. Items are sorted by fabric and soil level and loaded into the front door of the DIVIMAT washer.',
+          specs: [['Zone Pressure', 'Negative'], ['Separation', 'Full Partition Wall'], ['Handling', 'Color-Coded Bags'], ['Standard', 'EN 14065 RABC']]
+        },
+        barrier: {
+          tag: 'Stage 2 · DIVIMAT Barrier', cls: 'zone-pill zone-clean',
+          title: 'Pass-Through Thermal Disinfection',
+          desc: 'Interlocked stainless steel DIVIMAT washer-extractors run thermal disinfection (90 °C holding) and chemical dosing before unlocking only on the Clean Hygiene Side.',
+          specs: [['Capacity', '14–200 kg'], ['Disinfection', '90 °C / 10 min Hold'], ['Drum Build', 'AISI 304 Stainless'], ['Door Safety', 'Full Interlock']]
+        },
+        dryer: {
+          tag: 'Stage 3 · Tumble Drying', cls: 'zone-pill zone-clean',
+          title: 'Energy-Optimized Tumble Dryers',
+          desc: 'Extracted textiles transfer straight into reversing-drum dryers with residual moisture control to protect linen lifespan and cut steam/energy consumption.',
+          specs: [['Control', 'Residual Moisture'], ['Drum Action', 'Auto Reversing'], ['Heating', 'Steam / Gas / Electric'], ['Airflow', 'Lint Filter System']]
+        },
+        ironer: {
+          tag: 'Stage 4 · Flatwork Finishing', cls: 'zone-pill zone-sterile',
+          title: 'Flatwork Rotary Ironer & Dispatch',
+          desc: 'Hospital bedsheets and drapes pass through high-temperature rollers for a smooth, crisp, thermally sanitized finish before folding and dispatching cleanly back to wards and OTs.',
+          specs: [['Finish', 'Smooth & Sanitized'], ['Throughput', 'Sheets / Drapes'], ['Dispatch', 'Clean Linen Trolleys'], ['Hygiene', 'RABC Verified']]
+        }
+      };
+
+      var order = ['soiled', 'barrier', 'dryer', 'ironer'];
+      var idx = 0, timer = null;
+      var tabs = document.getElementById('stahlTabs');
+      var autoBtn = document.getElementById('btnRunLaundry');
+
+      function showStage(k) {
+        var btns = tabs.querySelectorAll('[data-stage]');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-stage') === k);
+
+        document.getElementById('st-soiled').style.opacity = k === 'soiled' ? '1' : '0.45';
+        document.getElementById('st-barrier').style.opacity = k === 'barrier' ? '1' : '0.55';
+        document.getElementById('st-dryer').style.opacity = k === 'dryer' ? '1' : '0.5';
+        document.getElementById('st-ironer').style.opacity = k === 'ironer' ? '1' : '0.5';
+
+        var d = STAGES[k];
+        var tEl = document.getElementById('stTag');
+        tEl.className = d.cls;
+        tEl.textContent = d.tag;
+        document.getElementById('stTitle').textContent = d.title;
+        document.getElementById('stDesc').textContent = d.desc;
+        document.getElementById('stSpecs').innerHTML = d.specs.map(function (p) {
+          return '<li><span>' + p[0] + '</span><strong>' + p[1] + '</strong></li>';
+        }).join('');
+      }
+
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-stage]');
+        if (!b) return;
+        if (timer) { clearInterval(timer); timer = null; autoBtn.classList.remove('active'); autoBtn.innerHTML = '&#9654; Auto Cycle'; }
+        var k = b.getAttribute('data-stage');
+        idx = order.indexOf(k);
+        showStage(k);
+      });
+
+      autoBtn.addEventListener('click', function () {
+        if (timer) {
+          clearInterval(timer); timer = null;
+          autoBtn.classList.remove('active'); autoBtn.innerHTML = '&#9654; Auto Cycle';
+        } else {
+          autoBtn.classList.add('active'); autoBtn.innerHTML = '&#9646;&#9646; Pause Cycle';
+          idx = (idx + 1) % order.length; showStage(order[idx]);
+          timer = setInterval(function () { idx = (idx + 1) % order.length; showStage(order[idx]); }, 2800);
+        }
+      });
+
+      // Simple Laundry Capacity Preview (No formulas displayed)
+      var ldBeds = document.getElementById('ldBeds');
+      var ldShifts = document.getElementById('ldShifts');
+      function updateLaundry() {
+        var b = Math.max(10, Number(ldBeds.value) || 10);
+        var s = Number(ldShifts.value) || 2;
+        var daily = Math.round(b * 4);
+        var perLoad = Math.ceil(daily / (s * 5.2));
+        var rec = '2 × 30 kg DIVIMAT';
+        if (perLoad <= 30) rec = '2 × 20 kg DIVIMAT';
+        else if (perLoad <= 55) rec = '2 × 35 kg DIVIMAT';
+        else if (perLoad <= 90) rec = '2 × 60 kg DIVIMAT';
+        else if (perLoad <= 150) rec = '2 × 90 kg DIVIMAT';
+        else rec = '3 × 110 kg DIVIMAT';
+        document.getElementById('ldDailyKg').textContent = daily.toLocaleString() + ' kg / day';
+        document.getElementById('ldMachine').textContent = rec;
+      }
+      ldBeds.addEventListener('input', updateLaundry);
+      ldShifts.addEventListener('change', updateLaundry);
+      updateLaundry();
+
+      var h = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function () { h.classList.toggle('scrolled', window.scrollY > 32); }, { passive: true });
+      var t = document.getElementById('navToggle'), nl = document.getElementById('navLinks');
+      t.addEventListener('click', function () { nl.classList.toggle('open'); });
+    })();
+  </script>
+</body>
+</html>

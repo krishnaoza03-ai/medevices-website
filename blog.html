@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeDevices — Knowledge Hub &amp; Engineering Blog</title>
+  <meta name="description" content="Explore MeDevices engineering articles covering HTM 02-01 color coding, MGPS components, pressure regulators, patient safety, emergency wards, biomedical engineering, and Modular OT integration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Unified Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MeDevices Home">
+        <img src="assets/medevices-logo.jpg" alt="MeDevices Logo" class="brand-logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="mgps.html">MGPS</a>
+        <a href="modular-or.html">Modular OR</a>
+        <a href="cssd.html">CSSD</a>
+        <a href="stahl-laundry.html">Stahl Laundry</a>
+        <a href="clients.html">Clients</a>
+        <a href="blog.html" class="nav-active">Blog</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn-green btn-sm">Contact Us</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> / <span>Blog &amp; Insights</span></div>
+          <div class="eyebrow"><span class="dot"></span> MeDevices Knowledge Hub &middot; Adapted from www.medevices.in</div>
+          <h1>Hospital Engineering <span class="grad">Guides &amp; Insights.</span></h1>
+          <p class="hero-lead">
+            Practical, refreshed technical guides covering the 8 published topics from <strong>www.medevices.in</strong>—enhanced with HTM 02-01 Part A &amp; B compliance checklists, Modular OT integration tips, and operational safety standards for hospital staff and biomedical engineers.
+          </p>
+        </div>
+
+        <div class="hero-spec-panel">
+          <div class="hsp-item"><span>Articles</span><strong>8 Guides</strong></div>
+          <div class="hsp-item"><span>Core Standard</span><strong>HTM 02-01</strong></div>
+          <div class="hsp-item"><span>Focus Areas</span><strong>MGPS &amp; OT</strong></div>
+          <div class="hsp-item"><span>Audience</span><strong>Hospitals</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="client-filter-bar">
+          <input type="search" id="blogSearch" class="client-search" placeholder="Search articles (e.g., color code, regulator, emergency, OT)..." aria-label="Search blog articles" />
+          <div class="cutaway-toolbar" id="blogFilterChips">
+            <button type="button" class="filter-chip active" data-cat="all">All Articles</button>
+            <button type="button" class="filter-chip" data-cat="standards">HTM 02-01 &amp; Safety</button>
+            <button type="button" class="filter-chip" data-cat="components">MGPS Components</button>
+            <button type="button" class="filter-chip" data-cat="operations">Operations &amp; Staff</button>
+            <button type="button" class="filter-chip" data-cat="ot">Modular OR</button>
+          </div>
+          <span class="count-chip" id="blogCountChip">8 Articles</span>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Article Reader Modal -->
+  <div class="article-modal-backdrop" id="articleModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="article-modal">
+      <div class="article-modal-head">
+        <div>
+          <span class="blog-cat-pill" id="modalCat">Category</span>
+          <h2 id="modalTitle">Article Title</h2>
+          <div class="blog-date-meta" id="modalMeta" style="margin-top:0.35rem;">Date &middot; Read Time</div>
+        </div>
+        <button type="button" class="article-close-btn" id="modalCloseBtn" aria-label="Close article">&times;</button>
+      </div>
+      <div class="article-modal-body" id="modalBody"></div>
+      <div class="article-modal-foot">
+        <a href="mgps.html" class="btn btn-primary btn-sm" id="modalModuleLink">Explore Related Module &rarr;</a>
+        <a href="https://www.medevices.in" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Original Site: medevices.in</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-footer-badge" style="margin-bottom:0.9rem;"><img src="assets/medevices-logo.jpg" alt="MeDevices Logo" /></div>
+          <p style="font-size:0.83rem;line-height:1.55;margin:0;">ISO 9001:2015 | ISO 7396-1:2016 | ISO 13485:2016 &middot; CDSCO: MH/GB/ZONE-7/19/MD-42/31/2025.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Divisions</h4>
+          <ul>
+            <li><a href="mgps.html">MGPS (HTM 02-01)</a></li>
+            <li><a href="modular-or.html">Modular OR</a></li>
+            <li><a href="cssd.html">CSSD Department</a></li>
+            <li><a href="stahl-laundry.html">STAHL Laundry</a></li>
+            <li><a href="clients.html">Clients &amp; Projects</a></li>
+            <li><a href="blog.html">Blog &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>Borivali East, Mumbai 400066</li>
+            <li>09833236604 / 9029457428</li>
+            <li>medevices2018@gmail.com</li>
+            <li>www.medevices.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Portal Home</a></li>
+            <li><a href="mgps.html#cutaway">MGPS Cutaway</a></li>
+            <li><a href="mgps.html#flow-estimator">Flow Estimator</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MeDevices. All rights reserved.</span>
+        <span>Adapted &amp; enhanced from articles published on www.medevices.in.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ARTICLES = [
+        {
+          id: 'color-code',
+          cat: 'standards',
+          catLabel: 'HTM 02-01 & Safety',
+          band: 'blog-band-navy',
+          date: 'Nov 2025',
+          readTime: '4 min read',
+          title: 'Color Code of Medical Gas Pipeline System (HTM 02-01)',
+          summary: 'A practical reference guide to BS 1710 / HTM 02-01 pipeline colour bands, text labels, directional arrows, and why accurate marking prevents critical cross-connection risks.',
+          link: 'mgps.html#pipe-drops',
+          linkText: 'View Pipe Drops & Colours →',
+          content:
+            '<p>Clear pipeline identification is one of the fastest, most effective safeguards inside any hospital. Under <strong>HTM 02-01 Part A</strong> and <strong>BS 1710</strong>, every medical gas pipeline must carry standardized colour bands, gas names, nominal working pressures, and directional flow arrows at least every 3 metres and adjacent to every valve or wall penetration.</p>' +
+            '<h4>Standard Pipeline Identification Colours</h4>' +
+            '<ul>' +
+              '<li><strong>Oxygen (O&#8322; — 400 kPa):</strong> White primary band with black lettering.</li>' +
+              '<li><strong>Medical Air (MA4 — 400 kPa):</strong> Alternating white and black bands for breathing/ventilator air.</li>' +
+              '<li><strong>Surgical Air (SA7 — 700 kPa / 7 bar):</strong> Light blue and black bands strictly reserved for pneumatic surgical tools.</li>' +
+              '<li><strong>Medical Vacuum (VAC — &minus;60 kPa):</strong> Canary yellow band indicating suction return flow.</li>' +
+              '<li><strong>AGSS Scavenging:</strong> Light violet/purple band for active waste anaesthetic gas disposal.</li>' +
+              '<li><strong>Carbon Dioxide (CO&#8322;):</strong> Yellow ochre / grey identification (grey cylinder standard under BS EN 1089-3).</li>' +
+            '</ul>' +
+            '<h4>Enhanced Site Checklist</h4>' +
+            '<p>Always verify flow arrows point <em>outward</em> from the plant for positive-pressure gases (O&#8322;, MA4, SA7, CO&#8322;) and <em>back toward the plant</em> for Vacuum and AGSS. Minimum label lettering height should be 6 mm for immediate readability during emergencies.</p>'
+        },
+        {
+          id: 'core-components',
+          cat: 'components',
+          catLabel: 'MGPS Components',
+          band: 'blog-band-sky',
+          date: 'Nov 2025',
+          readTime: '5 min read',
+          title: 'Understanding the Core Components of a Medical Gas Pipeline System',
+          summary: 'From central plant rooms, compressors, vacuum pumps, AGSS blowers, and manifolds down to AVSUs, degreased copper risers, and bedhead terminal units.',
+          link: 'mgps.html#cutaway',
+          linkText: 'Explore Interactive MGPS Cutaway →',
+          content:
+            '<p>A modern hospital Medical Gas Pipeline System operates like a continuous life-support highway. Every component from basement plant room to patient bedside must be engineered for N+1 redundancy, purity, and zero leakage.</p>' +
+            '<h4>The 5 Essential Building Blocks</h4>' +
+            '<ul>' +
+              '<li><strong>Source Plant Equipment:</strong> Auto-changeover Oxygen &amp; CO&#8322; manifolds, duplex oil-free medical air compressors (4 bar &amp; 7 bar surgical air), duplex vacuum pumps with bacterial filters, and twin AGSS blowers.</li>' +
+              '<li><strong>Distribution Copper Network:</strong> Factory-capped, degreased seamless <strong>BS EN 13348 Cu-DHP</strong> copper tubes joined using fluxless brazing under continuous oxygen-free nitrogen (OFN) purge.</li>' +
+              '<li><strong>Isolation Valves &amp; AVSUs:</strong> Lockable plant isolation valves and zone-specific Area Valve Service Units (AVSUs) featuring gas-specific NIST emergency backup ports.</li>' +
+              '<li><strong>Alarm Hierarchy:</strong> Master, Area, and Local pressure alarm panels continuously monitoring line pressure and plant status.</li>' +
+              '<li><strong>Terminal Units (Outlets):</strong> Non-interchangeable gas-specific sockets fed by <strong>15 mm OD drops for Vacuum</strong> and <strong>12 mm OD drops for O&#8322; &amp; Medical Air</strong>.</li>' +
+            '</ul>'
+        },
+        {
+          id: 'biomedical-engineers',
+          cat: 'operations',
+          catLabel: 'Operations & Staff',
+          band: 'blog-band-green',
+          date: 'Oct 2025',
+          readTime: '4 min read',
+          title: 'The Silent Guardians: Role of Biomedical Engineers in MGPS',
+          summary: 'How biomedical and hospital estates engineers act as Authorised & Competent Persons under HTM 02-01 Part B to safeguard gas quality, alarms, and uninterrupted care.',
+          link: 'mgps.html#htm-standards',
+          linkText: 'View HTM 02-01 Part B Governance →',
+          content:
+            '<p>Behind every calm ICU monitor and operating theatre induction stands a team of biomedical and estates engineers monitoring pressures, dew points, filter differentials, and backup reserves around the clock.</p>' +
+            '<h4>Key Responsibilities Under HTM 02-01 Part B</h4>' +
+            '<ul>' +
+              '<li><strong>Daily Source Inspections:</strong> Logging oxygen manifold bank pressures, compressor run-hours, air dryer dew point, vacuum levels, and AGSS blower health.</li>' +
+              '<li><strong>Permit-to-Work (PTW) Oversight:</strong> Controlling every invasive alteration, isolation, or repair so adjacent critical-care wards never lose supply unexpectedly.</li>' +
+              '<li><strong>Planned Preventive Maintenance (PPM):</strong> Scheduling quarterly AVSU checks, bacterial filter replacements, relief valve testing, and annual flow/purity audits.</li>' +
+              '<li><strong>Staff Readiness:</strong> Training nursing and OT teams on AVSU emergency shut-off locations and backup cylinder switchover procedures.</li>' +
+            '</ul>'
+        },
+        {
+          id: 'common-mistakes',
+          cat: 'operations',
+          catLabel: 'Operations & Staff',
+          band: 'blog-band-amber',
+          date: 'Oct 2025',
+          readTime: '4 min read',
+          title: 'Avoiding Common Mistakes in Medical Gas Pipeline Systems',
+          summary: 'A concise operational guide for hospital staff covering alarm silencing habits, improper valve access, oil/grease hazards, and unapproved outlet adapters.',
+          link: 'mgps.html#cutaway',
+          linkText: 'Test Interactive Valve Alarms →',
+          content:
+            '<p>Most preventable MGPS incidents happen not from major pipe ruptures, but from small daily shortcuts. Awareness and structured staff training eliminate nearly all of them.</p>' +
+            '<h4>5 Frequent Mistakes to Prevent</h4>' +
+            '<ul>' +
+              '<li><strong>Ignoring or Repeatedly Muting Alarms:</strong> Area alarm panels indicate real pressure drift or bank depletion—always report immediately to the Authorised Person (MGPS).</li>' +
+              '<li><strong>Obstructing AVSU Access:</strong> Never store trolleys, beds, or linen carts in front of zone valve boxes; seconds matter during a fire or leak isolation.</li>' +
+              '<li><strong>Using Oil or Grease Near Oxygen:</strong> High-pressure oxygen reacts violently with hydrocarbons. Keep all fittings, hands, and tools strictly oil-free.</li>' +
+              '<li><strong>Non-Certified Tubing or Brazing:</strong> Using standard plumbing copper or fluxed brazing creates internal oxide scale that damages ventilators and blocks terminal units.</li>' +
+              '<li><strong>Skipping Reserve Cylinder Checks:</strong> Always verify standby manifolds and portable backup cylinders are full, strapped securely, and within test date.</li>' +
+            '</ul>'
+        },
+        {
+          id: 'pressure-regulators',
+          cat: 'components',
+          catLabel: 'MGPS Components',
+          band: 'blog-band-teal',
+          date: 'Sep 2025',
+          readTime: '4 min read',
+          title: 'Understanding Pressure Regulators: The Heart of MGPS',
+          summary: 'Why dual-stage auto-changeover regulators and line pressure stabilizers are vital for protecting ventilators, anaesthesia machines, and patients from pressure spikes.',
+          link: 'mgps.html#specifications',
+          linkText: 'View Nominal Pipeline Pressures →',
+          content:
+            '<p>Medical gas cylinders store oxygen or carbon dioxide at extreme pressure, yet a patient’s ventilator or laparoscopic insufflator requires a rock-steady, gentle delivery pressure. Precision pressure regulators bridge that gap safely.</p>' +
+            '<h4>How Hospital Regulation Works</h4>' +
+            '<ul>' +
+              '<li><strong>Primary Manifold Regulation:</strong> Steps down cylinder bank pressure automatically while balancing duty and standby banks for seamless zero-downtime switchover.</li>' +
+              '<li><strong>Secondary Line Regulation:</strong> Stabilizes main distribution headers strictly to nominal <strong>400 kPa (4 bar)</strong> for O&#8322;/MA4 or <strong>700 kPa (7 bar)</strong> for Surgical Air (SA7).</li>' +
+              '<li><strong>Over-Pressure Relief Protection:</strong> Safety relief valves vent safely outside the building if a regulator diaphragm fails, safeguarding delicate medical devices downstream.</li>' +
+              '<li><strong>Alarm Integration:</strong> Pressure transducers feed real-time high/low conditions directly into Master and Area alarm panels.</li>' +
+            '</ul>'
+        },
+        {
+          id: 'emergency-wards',
+          cat: 'standards',
+          catLabel: 'HTM 02-01 & Safety',
+          band: 'blog-band-navy',
+          date: 'Sep 2025',
+          readTime: '4 min read',
+          title: 'The Critical Role of MGPS in Emergency & Trauma Wards',
+          summary: 'How reliable piped oxygen, medical air, and high-flow 15 mm vacuum suction directly improve response times and outcomes during acute trauma care.',
+          link: 'mgps.html#flow-estimator',
+          linkText: 'Estimate Your Hospital Flow (LPM) →',
+          content:
+            '<p>In emergency and trauma bays, clinical teams cannot lose precious seconds hauling heavy cylinders or hunting for portable suction pumps. Centralized MGPS brings life-saving flow instantaneously to every resuscitation bay.</p>' +
+            '<h4>Design Priorities for Emergency Care</h4>' +
+            '<ul>' +
+              '<li><strong>High Peak Simultaneous Flow:</strong> Properly diversified floor headers ensure total pressure drop stays within the <strong>HTM 02-01 &le;5% limit</strong> even when all trauma bays run simultaneously.</li>' +
+              '<li><strong>Dedicated 15 mm Vacuum Drops:</strong> Fast airway clearance requires dependable negative pressure (&minus;60 kPa) with continuous 40 L/min flow per outlet.</li>' +
+              '<li><strong>Zoned AVSU Isolation:</strong> Allows targeted isolation of one trauma bay without interrupting oxygen across the rest of the emergency floor.</li>' +
+            '</ul>'
+        },
+        {
+          id: 'patient-safety',
+          cat: 'standards',
+          catLabel: 'HTM 02-01 & Safety',
+          band: 'blog-band-green',
+          date: 'Aug 2025',
+          readTime: '3 min read',
+          title: 'Enhancing Patient Safety with Medical Gas Pipeline Systems',
+          summary: 'Why ISO 7396-1 & HTM 02-01 validation—leakage, OFN purge, cross-connection, and gas purity testing—forms the foundation of safe patient care.',
+          link: 'mgps.html#htm-standards',
+          linkText: 'See 7-Stage Validation Sequence →',
+          content:
+            '<p>Medical gases are legally classified as medicinal products in modern healthcare standards. Delivering them through certified pipelines rather than room-side cylinders drastically lowers infection risks, manual-handling injuries, and misconnection hazards.</p>' +
+            '<h4>Core Safety Pillars</h4>' +
+            '<ul>' +
+              '<li><strong>Gas-Specific Non-Interchangeable Outlets:</strong> Physically prevents connecting an oxygen probe into a medical air or vacuum terminal.</li>' +
+              '<li><strong>7-Stage Commissioning Tests:</strong> Carcass strength, leakage, nitrogen purge, particulate check, anti-cross-connection, flow/pressure drop, and final gas purity certification.</li>' +
+              '<li><strong>Reduced Cylinder Traffic:</strong> Keeps high-pressure cylinders out of sterile wards and corridors, minimizing contamination and tip-over risks.</li>' +
+            '</ul>'
+        },
+        {
+          id: 'modular-ot-mgps',
+          cat: 'ot',
+          catLabel: 'Modular OR',
+          band: 'blog-band-violet',
+          date: 'May 2025',
+          readTime: '4 min read',
+          title: 'Understanding the Role of MGPS in Modular Operation Theatres',
+          summary: 'How concealed medical gas risers, articulated ceiling pendants, 7 bar Surgical Air, AGSS scavenging, and CO₂ manifolds power clutter-free modern Modular OTs.',
+          link: 'modular-or.html',
+          linkText: 'Open Modular OR Interactive Module →',
+          content:
+            '<p>A truly modern Modular Operation Theatre relies on seamless coordination between its architectural wall/ceiling envelope and the MGPS network behind it. Eliminating loose hoses and wheeled cylinders transforms surgical ergonomics and infection control.</p>' +
+            '<h4>Integrating All 6 Services Inside an OT Pendant</h4>' +
+            '<ul>' +
+              '<li><strong>Oxygen &amp; Medical Air (4 bar):</strong> Continuous delivery to anaesthesia workstations and ventilators.</li>' +
+              '<li><strong>Surgical Air (7 bar / 700 kPa):</strong> Dedicated high-pressure supply driving orthopaedic drills, saws, and pneumatic instruments.</li>' +
+              '<li><strong>Medical Vacuum (&minus;60 kPa):</strong> Immediate surgical suction via ergonomic boom outlets.</li>' +
+              '<li><strong>AGSS Active Scavenging:</strong> Safely evacuates waste anaesthetic gases out to the roof discharge to protect surgical staff.</li>' +
+              '<li><strong>Carbon Dioxide (CO&#8322;):</strong> Regulated manifold feed dedicated to laparoscopic insufflation towers.</li>' +
+            '</ul>' +
+            '<p>By executing both <strong>MGPS</strong> and <strong>Modular OR</strong> under MeDevices, pendant payloads, AVSU zones, and wall panels fit together cleanly with zero site clashes.</p>'
+        }
+      ];
+
+      var grid = document.getElementById('blogGrid');
+      var countChip = document.getElementById('blogCountChip');
+      var searchInput = document.getElementById('blogSearch');
+      var activeCat = 'all';
+
+      function renderCards() {
+        var q = (searchInput.value || '').toLowerCase().trim();
+        var list = ARTICLES.filter(function (a) {
+          var catOk = activeCat === 'all' || a.cat === activeCat;
+          if (!catOk) return false;
+          if (!q) return true;
+          return (a.title + ' ' + a.summary + ' ' + a.catLabel).toLowerCase().indexOf(q) !== -1;
+        });
+
+        countChip.textContent = list.length + ' Article' + (list.length === 1 ? '' : 's');
+        grid.innerHTML = list.map(function (a) {
+          return (
+            '<article class="blog-card">' +
+              '<div class="blog-card-top ' + a.band + '">' +
+                '<span class="blog-cat-pill">' + a.catLabel + '</span>' +
+                '<span class="blog-date-meta">' + a.date + ' &middot; ' + a.readTime + '</span>' +
+              '</div>' +
+              '<div class="blog-card-body">' +
+                '<h3>' + a.title + '</h3>' +
+                '<p>' + a.summary + '</p>' +
+                '<button type="button" class="blog-read-btn" data-id="' + a.id + '">' +
+                  '<span>Read Full Article</span><span>&rarr;</span>' +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      var backdrop = document.getElementById('articleModalBackdrop');
+      function openArticle(id) {
+        var a = ARTICLES.filter(function (x) { return x.id === id; })[0];
+        if (!a) return;
+        document.getElementById('modalCat').textContent = a.catLabel;
+        document.getElementById('modalTitle').textContent = a.title;
+        document.getElementById('modalMeta').textContent = a.date + ' · ' + a.readTime + ' · MeDevices Engineering';
+        document.getElementById('modalBody').innerHTML = a.content;
+        var ml = document.getElementById('modalModuleLink');
+        ml.href = a.link;
+        ml.textContent = a.linkText;
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      grid.addEventListener('click', function (e) {
+        var btn = e.target.closest('.blog-read-btn');
+        if (btn) openArticle(btn.getAttribute('data-id'));
+      });
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      document.getElementById('blogFilterChips').addEventListener('click', function (e) {
+        var b = e.target.closest('.filter-chip');
+        if (!b) return;
+        activeCat = b.getAttribute('data-cat');
+        var all = document.querySelectorAll('#blogFilterChips .filter-chip');
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
+        renderCards();
+      });
+      searchInput.addEventListener('input', renderCards);
+      renderCards();
+
+      var h = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function () { h.classList.toggle('scrolled', window.scrollY > 32); }, { passive: true });
+      var t = document.getElementById('navToggle'), nl = document.getElementById('navLinks');
+      t.addEventListener('click', function () { nl.classList.toggle('open'); });
+    })();
+  </script>
+</body>
+</html>

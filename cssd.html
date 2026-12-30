@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeDevices — CSSD (Central Sterile Services Department)</title>
+  <meta name="description" content="MeDevices designs 3-zone unidirectional CSSD sterile reprocessing departments with ISO 15883 pass-through washer-disinfectors, EN 285 steam sterilizers, RO water, and digital batch traceability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MeDevices Home">
+        <img src="assets/medevices-logo.jpg" alt="MeDevices Logo" class="brand-logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="mgps.html">MGPS</a>
+        <a href="modular-or.html">Modular OR</a>
+        <a href="cssd.html" class="nav-active">CSSD</a>
+        <a href="stahl-laundry.html">Stahl Laundry</a>
+        <a href="clients.html">Clients</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#divisions" class="btn btn-outline btn-sm">All Divisions</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> / <span>CSSD Department</span></div>
+          <div class="eyebrow"><span class="dot"></span> Division 03 &middot; ISO 15883 &amp; EN 285 Compliant</div>
+          <h1>CSSD Sterile Reprocessing, <span class="grad">Zero Cross-Contamination.</span></h1>
+          <p class="hero-lead">
+            <strong>MeDevices</strong> delivers strict unidirectional <strong>Dirty &rarr; Clean &rarr; Sterile</strong> Central Sterile Services Departments engineered with pass-through barrier washer-disinfectors, EN 285 bulk steam sterilizers, low-temperature plasma systems, RO water treatment, and digital batch traceability.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#cssd-model" class="btn btn-primary">Explore 3-Zone Barrier Model &darr;</a>
+            <a href="modular-or.html" class="btn btn-outline">See Linked Modular OR</a>
+          </div>
+        </div>
+
+        <div class="hero-spec-panel">
+          <div class="hsp-item"><span>Barrier Zones</span><strong>3 Physical</strong></div>
+          <div class="hsp-item"><span>Washer Std.</span><strong>ISO 15883</strong></div>
+          <div class="hsp-item"><span>Autoclave Std.</span><strong>EN 285 Steam</strong></div>
+          <div class="hsp-item"><span>Traceability</span><strong>Digital Logs</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Zone CSSD Barrier Working Model -->
+    <section class="section" id="cssd-model">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow eyebrow-light"><span class="dot"></span> Interactive Unidirectional Workflow</div>
+          <h2>3-Zone Barrier CSSD Working Model</h2>
+          <p>Click each stage below to follow surgical instruments from soiled return through thermal disinfection, inspection &amp; packing, EN 285 sterilization, and sterile dispatch back to the Modular OR.</p>
+        </div>
+
+        <div class="model-shell">
+          <div class="model-toolbar">
+            <div class="model-title-mono"><span class="gas-swatch" style="background:#16a34a;border-color:#15803d;"></span> MEDEVICES // CSSD UNIDIRECTIONAL BARRIER</div>
+            <div class="model-tabs" id="cssdTabs">
+              <button type="button" class="ctrl-btn active" data-step="dirty">1. Dirty Zone</button>
+              <button type="button" class="ctrl-btn" data-step="wd">Barrier 1: Washer</button>
+              <button type="button" class="ctrl-btn" data-step="clean">2. Clean Zone</button>
+              <button type="button" class="ctrl-btn" data-step="sterilizer">Barrier 2: EN 285</button>
+              <button type="button" class="ctrl-btn" data-step="sterile">3. Sterile Store</button>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <div class="model-canvas">
+              <svg id="cssdSvg" viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 3-zone Dirty Clean Sterile CSSD barrier diagram">
+                <rect width="840" height="420" fill="#f8fafc"/>
+
+                <!-- Zone 1: DIRTY (Negative Pressure -10 Pa) -->
+                <rect id="cz-dirty" x="24" y="42" width="240" height="316" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+                <text x="144" y="68" text-anchor="middle" fill="#991b1b" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">1. DIRTY ZONE</text>
+                <text x="144" y="84" text-anchor="middle" fill="#b91c1c" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">DECONTAMINATION &middot; &minus;10 Pa</text>
+
+                <!-- Soiled Trolley & Ultrasonic Cleaner -->
+                <rect x="46" y="138" width="66" height="58" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="79" y="164" text-anchor="middle" fill="#991b1b" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">SOILED</text>
+                <text x="79" y="176" text-anchor="middle" fill="#991b1b" font-family="JetBrains Mono, monospace" font-size="7">FROM OR</text>
+
+                <rect x="128" y="138" width="76" height="58" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="166" y="162" text-anchor="middle" fill="#991b1b" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700">ULTRASONIC</text>
+                <text x="166" y="174" text-anchor="middle" fill="#991b1b" font-family="JetBrains Mono, monospace" font-size="6.8">&amp; SINK</text>
+
+                <!-- Air Gun fed by MGPS 7b/4b -->
+                <rect x="46" y="216" width="158" height="34" rx="5" fill="#fee2e2" stroke="#fca5a5"/>
+                <text x="125" y="236" text-anchor="middle" fill="#7f1d1d" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700">MANUAL RINSE &amp; AIR GUNS</text>
+
+                <!-- Zone 2: CLEAN (Neutral / +5 Pa) -->
+                <rect id="cz-clean" x="300" y="42" width="240" height="316" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+                <text x="420" y="68" text-anchor="middle" fill="#0c4a6e" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">2. CLEAN ZONE</text>
+                <text x="420" y="84" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">INSPECT &amp; PACK &middot; +5 Pa</text>
+
+                <rect x="352" y="134" width="136" height="62" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+                <text x="420" y="159" text-anchor="middle" fill="#0c4a6e" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700">INSPECTION BENCH</text>
+                <text x="420" y="173" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.8">Magnifier &middot; Protein Test</text>
+
+                <rect x="352" y="212" width="136" height="44" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+                <text x="420" y="232" text-anchor="middle" fill="#0c4a6e" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700">HEAT SEALER &amp; TRAYS</text>
+                <text x="420" y="244" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.6">Barcode Traceability Scan</text>
+
+                <!-- Zone 3: STERILE (Positive Pressure +15 Pa) -->
+                <rect id="cz-sterile" x="576" y="42" width="240" height="316" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                <text x="696" y="68" text-anchor="middle" fill="#14532d" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">3. STERILE ZONE</text>
+                <text x="696" y="84" text-anchor="middle" fill="#15803d" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">STORAGE &amp; DISPATCH &middot; +15 Pa</text>
+
+                <rect x="636" y="134" width="154" height="62" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+                <text x="713" y="159" text-anchor="middle" fill="#14532d" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700">COOLING &amp; SHELVING</text>
+                <text x="713" y="173" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="6.8">18&ndash;22 &deg;C &middot; &le; 60% RH</text>
+
+                <rect x="636" y="212" width="154" height="44" rx="6" fill="#0a1f44"/>
+                <text x="713" y="232" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700">DISPATCH &rarr; OR LIFT</text>
+                <text x="713" y="244" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="6.5">Verified Batch Release</text>
+
+                <!-- PHYSICAL BARRIER WALL 1 -->
+                <rect x="272" y="34" width="20" height="332" fill="#0a1f44"/>
+                <!-- Pass-Through Washer-Disinfector -->
+                <g id="cz-wd">
+                  <rect x="242" y="136" width="80" height="106" rx="7" fill="#ffffff" stroke="#0a1f44" stroke-width="2.6"/>
+                  <rect x="252" y="150" width="60" height="44" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>
+                  <g class="drum-spin">
+                    <circle cx="282" cy="172" r="14" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-dasharray="6 4"/>
+                  </g>
+                  <text x="282" y="214" text-anchor="middle" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">WASHER</text>
+                  <text x="282" y="226" text-anchor="middle" fill="#0284c7" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700">ISO 15883</text>
+                </g>
+
+                <!-- PHYSICAL BARRIER WALL 2 -->
+                <rect x="548" y="34" width="20" height="332" fill="#0a1f44"/>
+                <!-- Pass-Through Steam Sterilizer -->
+                <g id="cz-sterilizer">
+                  <rect x="518" y="136" width="80" height="106" rx="7" fill="#ffffff" stroke="#0a1f44" stroke-width="2.6"/>
+                  <rect x="528" y="150" width="60" height="44" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+                  <g class="steam-puff">
+                    <path d="M548 182v-16 M558 184v-20 M568 182v-16" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+                  <text x="558" y="214" text-anchor="middle" fill="#0a1f44" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700">AUTOCLAVE</text>
+                  <text x="558" y="226" text-anchor="middle" fill="#15803d" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700">EN 285</text>
+                </g>
+
+                <!-- Animated Unidirectional Flow Path -->
+                <line x1="60" y1="316" x2="780" y2="316" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+                <line x1="60" y1="316" x2="780" y2="316" stroke="#16a34a" stroke-width="4" stroke-dasharray="14 14" class="flow-forward" stroke-linecap="round"/>
+                <rect x="292" y="294" width="256" height="22" rx="11" fill="#0a1f44"/>
+                <text x="420" y="308.5" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700">STRICT ONE-WAY WORKFLOW &rarr; NO BACKTRACK</text>
+
+                <!-- Digital Traceability Bar Across Bottom -->
+                <rect x="24" y="376" width="792" height="28" rx="6" fill="#0a1f44"/>
+                <text x="420" y="394" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700">DIGITAL TRACEABILITY &amp; ELECTRONIC BATCH LOGS &middot; DIRTY &rarr; WASH &rarr; PACK &rarr; STERILIZE &rarr; OR</text>
+              </svg>
+            </div>
+
+            <aside class="model-side">
+              <span class="zone-pill zone-dirty" id="cssdTag">Zone 1 &middot; −10 Pa</span>
+              <h3 id="cssdTitle">Dirty / Decontamination Zone</h3>
+              <p id="cssdDesc">Soiled instruments arrive directly from the OR or wards under negative air pressure (−10 Pa). Technicians perform sorting, enzymatic pre-cleaning, ultrasonic baths, and compressed air-gun rinsing before loading Barrier 1.</p>
+              <ul class="spec-kv-list" id="cssdSpecs">
+                <li><span>Air Pressure</span><strong>Negative (−10 Pa)</strong></li>
+                <li><span>Pre-Clean</span><strong>Ultrasonic + Spray Guns</strong></li>
+                <li><span>Utility Feed</span><strong>RO Water + 7b/4b Air</strong></li>
+                <li><span>Safety Rule</span><strong>PPE &amp; Enclosed Drain</strong></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipment Suite -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header center">
+          <div class="eyebrow eyebrow-light"><span class="dot"></span> Reprocessing Equipment</div>
+          <h2>Core CSSD Technology &amp; Utilities</h2>
+        </div>
+
+        <div class="feature-grid-3">
+          <div class="info-card">
+            <span class="zone-pill zone-dirty">ISO 15883-1 / -2</span>
+            <h3>Pass-Through Washer-Disinfectors</h3>
+            <p>Double-door interlocked barrier machines performing automated pre-wash, enzymatic detergent wash, thermal disinfection (A0 ≥ 3000), and HEPA-filtered drying.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-sterile">EN 285 Compliance</span>
+            <h3>Bulk Steam Sterilizers</h3>
+            <p>High-capacity double-door autoclaves (2–12 STU) with pre-vacuum air removal, saturated clean steam sterilization (134 °C / 121 °C), Bowie-Dick test cycles, and vacuum drying.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-clean">Heat-Sensitive Goods</span>
+            <h3>Low-Temp H&#8322;O&#8322; Plasma</h3>
+            <p>Hydrogen peroxide plasma sterilizers designed for delicate flexible endoscopes, robotic instruments, cameras, and micro-surgical electronics.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-navy">Process Utilities</span>
+            <h3>RO Water &amp; Clean Steam</h3>
+            <p>Dedicated Reverse Osmosis water plant feeding final rinses and EN 285 clean steam generators to prevent staining, scaling, and endotoxin carryover.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-clean">Inspection &amp; QA</span>
+            <h3>Packing Tables &amp; Sealers</h3>
+            <p>Height-adjustable stainless steel packing stations, illuminated magnifiers, rotary heat sealers, rigid containers, and chemical/biological indicator incubators.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-sterile">IT &amp; Audit</span>
+            <h3>Digital Asset Traceability</h3>
+            <p>Barcode tracking linking every surgical tray, wash cycle, operator ID, autoclave graph, and patient record for effortless NABH / ISO 13485 audits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container" style="text-align:center;max-width:680px;">
+        <div class="eyebrow"><span class="dot"></span> Plan Your CSSD Department</div>
+        <h2 style="font-family:var(--font-display);color:var(--brand-navy);margin:0 0 0.75rem;">Ready for a Compliant 3-Zone CSSD Layout?</h2>
+        <p style="color:var(--ink-muted);margin:0 0 1.5rem;">Share your OT count and bed capacity—MeDevices sizes your washer-disinfectors, autoclaves, RO plant, and steam utilities.</p>
+        <div style="display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap;">
+          <a href="index.html#contact" class="btn btn-green">Request CSSD Layout</a>
+          <a href="stahl-laundry.html" class="btn btn-outline">Next: STAHL Laundry &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-footer-badge" style="margin-bottom:0.9rem;"><img src="assets/medevices-logo.jpg" alt="MeDevices Logo" /></div>
+          <p style="font-size:0.83rem;line-height:1.55;margin:0;">Turnkey hospital engineering for MGPS, Modular OR, CSSD, and STAHL Barrier Laundry.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Divisions</h4>
+          <ul>
+            <li><a href="mgps.html">MGPS (HTM 02-01)</a></li>
+            <li><a href="modular-or.html">Modular OR</a></li>
+            <li><a href="cssd.html">CSSD Department</a></li>
+            <li><a href="stahl-laundry.html">STAHL Laundry</a></li>
+            <li><a href="clients.html">Clients &amp; Projects</a></li>
+            <li><a href="blog.html">Blog &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>CSSD Standards</h4>
+          <ul>
+            <li>ISO 15883 Washer-Disinfectors</li>
+            <li>EN 285 Steam Sterilizers</li>
+            <li>ISO 17665 Validation</li>
+            <li>ISO 13485 Traceability</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Portal Home</a></li>
+            <li><a href="#cssd-model">3-Zone Barrier Model</a></li>
+            <li><a href="mgps.html#flow-estimator">MGPS Flow Estimator</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MeDevices. All rights reserved.</span>
+        <span>Original MeDevices technical overview and barrier workflow model.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STEPS = {
+        dirty: {
+          tag: 'Zone 1 · −10 Pa', cls: 'zone-pill zone-dirty',
+          title: 'Dirty / Decontamination Zone',
+          desc: 'Soiled instruments arrive directly from the OR or wards under negative pressure (−10 Pa). Sorting, enzymatic soaking, ultrasonic baths, and air-gun rinsing happen before loading Barrier 1.',
+          specs: [['Air Pressure', 'Negative (−10 Pa)'], ['Pre-Clean', 'Ultrasonic + Rinse'], ['Utility Feed', 'RO Water + Air Guns'], ['Key Rule', 'Zero Return Backflow']]
+        },
+        wd: {
+          tag: 'Barrier 1 · ISO 15883', cls: 'zone-pill zone-clean',
+          title: 'Pass-Through Washer-Disinfector',
+          desc: 'Double-door interlocked wall barrier ensures the clean door cannot open until the full wash, RO rinse, thermal disinfection (90–93 °C), and drying cycle completes successfully.',
+          specs: [['Standard', 'ISO 15883-1 / -2'], ['Door Logic', 'Interlocked Pass-Through'], ['Disinfection', 'Thermal A0 ≥ 3000'], ['Chemistry', 'Auto Dosing Pumps']]
+        },
+        clean: {
+          tag: 'Zone 2 · +5 Pa', cls: 'zone-pill zone-clean',
+          title: 'Clean Inspection & Packing Zone',
+          desc: 'Disinfected instruments unload strictly into the Clean Zone. Technicians verify cleanliness with magnifiers, perform function checks, assemble surgical trays, seal pouches, and scan barcodes.',
+          specs: [['Air Pressure', 'Positive (+5 Pa)'], ['Inspection', 'Magnifier & Protein QA'], ['Packaging', 'Rigid Box / Wraps'], ['Tracking', 'Barcode Batch Scan']]
+        },
+        sterilizer: {
+          tag: 'Barrier 2 · EN 285', cls: 'zone-pill zone-sterile',
+          title: 'EN 285 Pass-Through Sterilizer',
+          desc: 'Bulk steam autoclaves execute fractionated pre-vacuum air removal, saturated clean steam sterilization at 134 °C, and deep vacuum drying before unlocking on the sterile side.',
+          specs: [['Standard', 'EN 285 Large Steam'], ['Cycle Temp', '134 °C / 121 °C'], ['Daily QA', 'Bowie-Dick Test'], ['Steam Quality', 'Dedicated Clean Steam']]
+        },
+        sterile: {
+          tag: 'Zone 3 · +15 Pa', cls: 'zone-pill zone-sterile',
+          title: 'Sterile Storage & Dispatch',
+          desc: 'Released packs cool in a climate-controlled positive-pressure vault (+15 Pa) until dispatched via dedicated sterile lift or pass-through hatch straight back to the Operating Suite.',
+          specs: [['Air Pressure', 'Positive (+15 Pa)'], ['Climate', '18–22 °C · ≤60% RH'], ['Shelf Protocol', 'FIFO Batch Control'], ['Destination', 'Modular OR & Wards']]
+        }
+      };
+
+      var tabs = document.getElementById('cssdTabs');
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('.ctrl-btn');
+        if (!b) return;
+        var k = b.getAttribute('data-step');
+        var all = tabs.querySelectorAll('.ctrl-btn');
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
+
+        document.getElementById('cz-dirty').style.opacity = k === 'dirty' ? '1' : '0.45';
+        document.getElementById('cz-wd').style.opacity = k === 'wd' ? '1' : '0.55';
+        document.getElementById('cz-clean').style.opacity = k === 'clean' ? '1' : '0.45';
+        document.getElementById('cz-sterilizer').style.opacity = k === 'sterilizer' ? '1' : '0.55';
+        document.getElementById('cz-sterile').style.opacity = k === 'sterile' ? '1' : '0.45';
+
+        var d = STEPS[k];
+        var tagEl = document.getElementById('cssdTag');
+        tagEl.className = d.cls;
+        tagEl.textContent = d.tag;
+        document.getElementById('cssdTitle').textContent = d.title;
+        document.getElementById('cssdDesc').textContent = d.desc;
+        document.getElementById('cssdSpecs').innerHTML = d.specs.map(function (p) {
+          return '<li><span>' + p[0] + '</span><strong>' + p[1] + '</strong></li>';
+        }).join('');
+      });
+
+      var h = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function () { h.classList.toggle('scrolled', window.scrollY > 32); }, { passive: true });
+      var t = document.getElementById('navToggle'), nl = document.getElementById('navLinks');
+      t.addEventListener('click', function () { nl.classList.toggle('open'); });
+    })();
+  </script>
+</body>
+</html>

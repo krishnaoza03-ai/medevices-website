@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeDevices — Clients &amp; Installed Hospital Projects List</title>
+  <meta name="description" content="Explore MeDevices' complete installed Medical Gas Pipeline System (MGPS), Modular OR, and hospital engineering client list across Mumbai, Maharashtra, India, and East Africa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Unified Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MeDevices Home">
+        <img src="assets/medevices-logo.jpg" alt="MeDevices Logo" class="brand-logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="mgps.html">MGPS</a>
+        <a href="modular-or.html">Modular OR</a>
+        <a href="cssd.html">CSSD</a>
+        <a href="stahl-laundry.html">Stahl Laundry</a>
+        <a href="clients.html" class="nav-active">Clients</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn-green btn-sm">Request Proposal</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Clients &amp; Installed List</span></div>
+        <div class="page-hero-grid">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Established Aug 2018 &middot; www.medevices.in</div>
+            <h1>Trusted by India&rsquo;s Leading <span class="grad">Hospitals &amp; Institutions.</span></h1>
+            <p class="hero-lead">
+              Verified portfolio compiled from <strong>www.medevices.in</strong> and our official Supply &amp; Installation register—spanning flagship tertiary hospitals, cancer centres, government medical institutions, modular OTs, and rapid-deployment COVID health centres across India and East Africa.
+            </p>
+          </div>
+
+          <div class="hero-spec-panel">
+            <div class="hsp-item"><span>Total Entries</span><strong>66 Listed</strong></div>
+            <div class="hsp-item"><span>Max Single Site</span><strong>2,000 Beds</strong></div>
+            <div class="hsp-item"><span>Global Reach</span><strong>India &amp; Gambia</strong></div>
+            <div class="hsp-item"><span>Registered</span><strong>CDSCO &amp; ISO</strong></div>
+          </div>
+        </div>
+
+        <!-- ISO & CDSCO Official Credentials -->
+        <div class="cert-strip">
+          <div class="cert-badge-card">
+            <strong>ISO 9001:2015</strong>
+            <span>Quality Management System</span>
+          </div>
+          <div class="cert-badge-card">
+            <strong>ISO 7396-1:2016</strong>
+            <span>Medical Gas Pipeline System</span>
+          </div>
+          <div class="cert-badge-card">
+            <strong>ISO 13485:2016</strong>
+            <span>Medical Devices Quality Mgmt</span>
+          </div>
+          <div class="cert-badge-card">
+            <strong>CDSCO Registered</strong>
+            <span>MH/GB/ZONE-7/19/MD-42/31/2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Client Brand Gallery -->
+    <section class="section section-white" id="flagship">
+      <div class="container">
+        <div class="section-header center">
+          <div class="eyebrow eyebrow-light"><span class="dot"></span> Key Healthcare Partners</div>
+          <h2>Flagship Hospitals &amp; Institutional Projects</h2>
+          <p>Highlighted institutions from our official website (<strong>medevices.in</strong>) and installed project register.</p>
+        </div>
+
+        <div class="flagship-grid" id="flagshipGrid"></div>
+      </div>
+    </section>
+
+    <!-- Complete Searchable Installed List (All PDF + Website Entries) -->
+    <section class="section" id="installed-list">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="dot"></span> Official Supply &amp; Installation Register</div>
+          <h2>Complete Installed &amp; In-Progress Client List</h2>
+          <p>Includes every entry from the attached MeDevices PDF register (plus Krantiveer Mahatma Jyotiba Phule Hospital and Veda IVF &amp; Urocare Hospital published on <strong>www.medevices.in</strong>).</p>
+        </div>
+
+        <div class="client-filter-bar">
+          <input type="search" id="clientSearch" class="client-search" placeholder="Search hospital, city, or scope (e.g., Tata, Mumbai, Pune, OT)..." aria-label="Search installed client list" />
+          <div class="cutaway-toolbar" id="clientFilterChips">
+            <button type="button" class="filter-chip active" data-cat="all">All</button>
+            <button type="button" class="filter-chip" data-cat="completed">Completed</button>
+            <button type="button" class="filter-chip" data-cat="wip">In-Progress / Order</button>
+            <button type="button" class="filter-chip" data-cat="mumbai">Mumbai &amp; MMR</button>
+            <button type="button" class="filter-chip" data-cat="covid">COVID Centres</button>
+            <button type="button" class="filter-chip" data-cat="outside">Pan-India &amp; Global</button>
+          </div>
+          <span class="count-chip" id="clientCountChip">66 Projects</span>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th style="width:74px;">Sr. No.</th>
+                <th>Hospital / Client Institution</th>
+                <th>City / Region</th>
+                <th>Capacity / Scope Notes</th>
+                <th style="width:150px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="installedTableBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.85rem;">
+          Note: Brand emblems shown above are original color-coded monogram badges representing each institution. Replace with official approved client logo image files inside <code>assets/clients/</code> anytime for print decks. Spelling follows the attached official MeDevices installation register with verified scope notes appended from <code>www.medevices.in</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Official Company Contact Details from PDF Letterhead -->
+    <section class="section section-white" id="contact-info">
+      <div class="container">
+        <div class="feature-grid-3" style="margin-top:0;">
+          <div class="info-card">
+            <span class="zone-pill zone-navy">Registered Office</span>
+            <h3>Mumbai Headquarters</h3>
+            <p>8, Om Sai Welfare Society, Sawarpada Kajupada Rd, Borivali East, Mumbai: 400066, Maharashtra, India.</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-sterile">Direct Phone</span>
+            <h3>Engineering &amp; Sales</h3>
+            <p class="mono" style="color:var(--brand-navy);font-weight:700;">+91 98332 36604<br />+91 90294 57428</p>
+          </div>
+          <div class="info-card">
+            <span class="zone-pill zone-clean">Email &amp; Web</span>
+            <h3>Official Channels</h3>
+            <p style="color:var(--brand-navy);font-weight:600;">medevices2018@gmail.com<br /><a href="https://www.medevices.in" target="_blank" rel="noopener" style="color:var(--brand-green-dark);text-decoration:underline;">www.medevices.in</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-footer-badge" style="margin-bottom:0.9rem;"><img src="assets/medevices-logo.jpg" alt="MeDevices Logo" /></div>
+          <p style="font-size:0.83rem;line-height:1.55;margin:0;">ISO 9001:2015 | ISO 7396-1:2016 | ISO 13485:2016 &middot; CDSCO: MH/GB/ZONE-7/19/MD-42/31/2025.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Divisions</h4>
+          <ul>
+            <li><a href="mgps.html">MGPS (HTM 02-01)</a></li>
+            <li><a href="modular-or.html">Modular OR</a></li>
+            <li><a href="cssd.html">CSSD Department</a></li>
+            <li><a href="stahl-laundry.html">STAHL Laundry</a></li>
+            <li><a href="clients.html">Clients &amp; Projects</a></li>
+            <li><a href="blog.html">Blog &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>Borivali East, Mumbai 400066</li>
+            <li>09833236604 / 9029457428</li>
+            <li>medevices2018@gmail.com</li>
+            <li>www.medevices.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Portal Home</a></li>
+            <li><a href="mgps.html#cutaway">MGPS Cutaway</a></li>
+            <li><a href="mgps.html#flow-estimator">Flow Estimator</a></li>
+            <li><a href="#installed-list">Installed List</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MeDevices. All rights reserved.</span>
+        <span>Data compiled from www.medevices.in and official MeDevices Supply &amp; Installation Register.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var FLAGSHIP = [
+        { slug: 'kokilaben', code: 'KD', cls: 'em-red', name: 'Kokilaben Dhirubhai Ambani Hospital', scope: 'Multiple floors MGPS supply & installation', loc: 'Mumbai' },
+        { slug: 'sir-hn', code: 'HN', cls: 'em-navy', name: 'Sir H. N. Reliance Foundation Hospital', scope: 'Multiple floors MGPS & 250-bed Nagothane COVID site', loc: 'Mumbai & Nagothane' },
+        { slug: 'tata-memorial', code: 'TM', cls: 'em-sky', name: 'Tata Memorial Center / ACTREC', scope: 'Cancer research center & 750-bed Platinum Jubilee Bldg', loc: 'Mumbai / Kharghar' },
+        { slug: 'breach-candy', code: 'BC', cls: 'em-teal', name: 'Breach Candy Hospital', scope: 'Main medical gas riser installation job', loc: 'Mumbai' },
+        { slug: 'sir-jj', code: 'JJ', cls: 'em-amber', name: 'Sir J. J. Hospital', scope: 'Multiple floor MGPS work accomplished', loc: 'Mumbai' },
+        { slug: 'kmjp', code: 'KM', cls: 'em-green', name: 'Krantiveer Mahatma Jyotiba Phule Hospital', scope: 'MGPS & Modular OR — 145 Beds & 6 OTs (medevices.in)', loc: 'Mumbai' },
+        { slug: 'st-george', code: 'SG', cls: 'em-slate', name: 'St. George Hospital', scope: 'MGPS infrastructure — 300 Beds', loc: 'Mumbai' },
+        { slug: 'bhimsen-joshi', code: 'BJ', cls: 'em-navy', name: 'Bhimsen Joshi Tembha Hospital', scope: 'MGPS installation — 315–350 Beds', loc: 'Mira-Bhayandar' },
+        { slug: 'cama', code: 'CM', cls: 'em-violet', name: 'Cama Hospital', scope: 'MGPS infrastructure — 217 Beds', loc: 'Mumbai' },
+        { slug: 'wockhardt', code: 'WK', cls: 'em-red', name: 'Wockhardt Hospital', scope: 'Basement plant room & manifold work', loc: 'Mumbai' },
+        { slug: 'getinge', code: 'GT', cls: 'em-sky', name: 'Getinge Projects', scope: 'Imphal, Head & Neck Cancer, ACTREC & Kovai Medical College', loc: 'Pan-India' },
+        { slug: 'dy-patil', code: 'DP', cls: 'em-amber', name: 'D Y Patil Hospital', scope: 'MGPS installation — 100 Beds', loc: 'Pune' },
+        { slug: 'apulki', code: 'AP', cls: 'em-green', name: 'Apulki Hospital', scope: 'MGPS installation — 250 Beds', loc: 'Pune' },
+        { slug: 'srcc', code: 'SR', cls: 'em-teal', name: 'SRCC Children’s Hospital', scope: 'Medical gas pipeline installation', loc: 'Mumbai' },
+        { slug: 'reliance', code: 'RH', cls: 'em-navy', name: 'Reliance Hospitals', scope: 'Indore & Kopar Khairne facilities', loc: 'MP & Navi Mumbai' },
+        { slug: 'janana', code: 'JH', cls: 'em-violet', name: 'Janana Hospital', scope: 'MGPS installation — 650 Beds', loc: 'Rajkot, Gujarat' }
+      ];
+
+      document.getElementById('flagshipGrid').innerHTML = FLAGSHIP.map(function (c) {
+        return (
+          '<article class="hosp-logo-card">' +
+            '<div class="hosp-emblem-wrap">' +
+              '<img class="hosp-real-logo" src="assets/clients/' + c.slug + '.png" alt="' + c.name + ' logo" ' +
+                'style="display:none;" onload="this.style.display=\'block\';this.nextElementSibling.style.display=\'none\';" ' +
+                'onerror="this.remove();" />' +
+              '<div class="hosp-emblem ' + c.cls + '">' + c.code + '</div>' +
+            '</div>' +
+            '<h3>' + c.name + '</h3>' +
+            '<p>' + c.scope + '</p>' +
+            '<div class="hosp-loc">' + c.loc + '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      var COLORS = ['em-navy', 'em-green', 'em-sky', 'em-teal', 'em-amber', 'em-violet', 'em-red', 'em-slate'];
+      function abbr(name) {
+        var words = name.replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+        if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+        return (words[0][0] + words[1][0]).toUpperCase();
+      }
+
+      /* Complete Register from Attached 2-Page PDF + Extra Projects on www.medevices.in */
+      var PROJECTS = [
+        { sr: '1', name: 'KOKILABEN DHIRUBHAI AMBANI HOSPITAL', loc: 'Mumbai', scope: 'Multiple floors MGPS work', status: 'Completed', tags: ['mumbai'] },
+        { sr: '2', name: 'SIR HN HOSPITAL', loc: 'Mumbai', scope: 'Sir H.N. Reliance Foundation — multiple floors MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '3', name: 'NSCI WORLI (2000 BEDDED)', loc: 'Mumbai', scope: '2,000-bed COVID care MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '4', name: 'SIR HN HOSPITAL COVID (250 BEDDED)', loc: 'Nagothane', scope: '250-bed COVID center MGPS', status: 'Completed', tags: ['covid', 'outside'] },
+        { sr: '5', name: 'RELIANCE HOSPITAL', loc: 'Indore', scope: 'MGPS supply & installation', status: 'Completed', tags: ['outside'] },
+        { sr: '6', name: 'RELIANCE HOSPITAL', loc: 'Kopar Khairne', scope: 'MGPS supply & installation', status: 'Completed', tags: ['mumbai'] },
+        { sr: '7', name: 'MUKESH AMBANI (ICU AT HOME, OFFICE & BUNGALOW’S)', loc: 'Mumbai', scope: 'Private ICU at home, office & bungalow setups', status: 'Completed', tags: ['mumbai'] },
+        { sr: '8', name: 'ANIL AMBANI (ICU AT HOME)', loc: 'Mumbai', scope: 'Private ICU at home setup', status: 'Completed', tags: ['mumbai'] },
+        { sr: '9', name: 'TATA MEMORIAL CENTER, ADVANCE CENTER FOR TREATMENT RESEARCH & EDUCATION IN CANCER', loc: 'Mumbai / Kharghar', scope: 'ACTREC cancer center MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '10', name: 'JANANA HOSPITAL (650 BEDDED)', loc: 'Rajkot', scope: '650-bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '11', name: 'SHATABDI HOSPITAL (350 BEDDED)', loc: 'Mumbai', scope: '350-bed (Job work done)', status: 'Completed', tags: ['mumbai'] },
+        { sr: '12', name: 'GLOBAL COVID CENTER (2000 BEDDED)', loc: 'Mumbai', scope: '2,000-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '13', name: 'BHIMSEN JOSHI TEMBHA HOSPITAL (350 BEDDED)', loc: 'Mira-Bhayandar', scope: '350-bed hospital MGPS (315+ beds)', status: 'Completed', tags: ['mumbai'] },
+        { sr: '14', name: 'ST. GEORGE HOSPITAL', loc: 'Mumbai', scope: '300-bed hospital MGPS (per medevices.in)', status: 'Completed', tags: ['mumbai'] },
+        { sr: '15', name: 'INDRA GANDHI HOSPITAL', loc: 'Mira-Bhayandar', scope: '58-bed MGPS (per medevices.in)', status: 'Completed', tags: ['mumbai'] },
+        { sr: '16', name: 'CAMA HOSPITAL', loc: 'Mumbai', scope: '217-bed hospital MGPS (per medevices.in)', status: 'Completed', tags: ['mumbai'] },
+        { sr: '17', name: 'YASHWANTH RAO HOSPITAL (100 BEDDED)', loc: 'Karad', scope: '100–120 bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '18', name: 'SOCIAL JUSTICE HOSPITAL (100 BEDDED)', loc: 'Mhaswad', scope: '100–125 bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '19', name: 'BADHUSHHYER HOSPITAL (100 BEDDED)', loc: 'Phaltan', scope: '100-bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '20', name: 'POLICE GROUND COVID CENTER (400 BEDDED)', loc: 'Bhiwandi', scope: '400-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '21', name: 'AVALON PARKING PLAZA (2000 BEDDED)', loc: 'Mumbai', scope: '2,000-bed facility MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '22', name: 'VOLTAS COVID CENTER (2000 BEDDED)', loc: 'Mumbai', scope: '2,000-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '23', name: 'CIDCO COVID CENTER (100 BEDDED)', loc: 'Navi Mumbai', scope: '100-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '24', name: 'DEDICATED COVID HEALTH CENTER (2000 BEDDED)', loc: 'Kalyan', scope: '2,000-bed COVID health center', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '25', name: 'COMMUNITY HALL COVID CENTER (1000 BEDDED)', loc: 'Thane', scope: '1,000-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '26', name: 'DHARMADHIKARI COVID CENTER (500 BEDDED)', loc: 'Mira-Bhayandar', scope: '500-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '27', name: 'PRABHODHAN THAKKER COVID CENTER (500 BEDDED)', loc: 'Mira-Bhayandar', scope: '500-bed COVID center MGPS', status: 'Completed', tags: ['mumbai', 'covid'] },
+        { sr: '28', name: 'WOCKHARDT HOSPITAL (WORKHARDTH)', loc: 'Mumbai', scope: 'Basement plant room & manifold work', status: 'Completed', tags: ['mumbai'] },
+        { sr: '29', name: 'AGRAWAL NURSING HOME (4 BEDDED)', loc: 'Mumbai', scope: '4-bed nursing home MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '30', name: 'VEDANT HOSPITAL (20 BEDDED)', loc: 'Mumbai', scope: '20-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '31', name: 'SWARA HOSPITAL (10 BEDDED)', loc: 'Virar', scope: '10-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '32', name: 'TEJWANI HOSPITAL (20 BEDDED)', loc: 'Mumbai', scope: '20-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '33', name: 'KASTURI HOSPITAL (45 BEDDED)', loc: 'Mumbai', scope: '45-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '34', name: 'VIMS HOSPITAL (45 BEDDED)', loc: 'Mumbai', scope: '45-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '35', name: 'GURUKRUPA HOSPITAL (100 BEDDED)', loc: 'Mumbai', scope: '100-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '35a', name: 'SRCC HOSPITAL', loc: 'Mumbai', scope: 'MGPS installation (listed after Sr. 35)', status: 'Completed', tags: ['mumbai'] },
+        { sr: '36', name: 'SRIJAN HOSPITAL (10 BEDDED)', loc: 'Mumbai', scope: '10-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '37', name: 'AUM HOSPITAL (60 BEDDED)', loc: 'Mumbai', scope: '60-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '38', name: 'Venus11 Varicose Vein Centre (10 BEDDED)', loc: 'Mumbai', scope: '10-bed specialty centre MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '39', name: 'NEW WINS HOSPITAL (60 BEDDED)', loc: 'Mumbai', scope: '60-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '40', name: 'POOJA NURSING HOME (7 BEDDED)', loc: 'Mumbai', scope: '7-bed nursing home MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '41', name: 'SWARA HOSPITAL (10 BEDDED)', loc: 'Nalasopara', scope: '10-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '42', name: 'MAGNUM HOSPITAL (40 BEDDED)', loc: 'Mumbai', scope: '40-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '43', name: 'DR SARAOGI HOSPITAL (20 BEDDED)', loc: 'Mumbai', scope: '20-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '44', name: '200 BEDDED CANCER HOSPITAL (TOTAL: 5 HOSPITALS)', loc: 'Across Maharashtra', scope: 'Order received — work to commence', status: 'Order Received', tags: ['outside', 'wip'] },
+        { sr: '45', name: '60 BEDDED CANCER HOSPITAL (TOTAL: 4 HOSPITALS)', loc: 'Across Odisha', scope: '3 hospitals target Sep 2025; 1 pending construction', status: 'In Progress', tags: ['outside', 'wip'] },
+        { sr: '46', name: '1000 BEDDED TEACHING HOSPITAL', loc: 'Odisha', scope: '1,000-bed teaching hospital MGPS', status: 'In Progress', tags: ['outside', 'wip'] },
+        { sr: '47', name: 'MOTHER & CHILD HOSPITAL (150 BEDDED)', loc: 'Dakor, Gujarat', scope: '150-bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '48', name: 'HANSRAJ NAYYAR (4 HOSPITALS)', loc: 'India', scope: '4 hospitals — inside OT pipeline work', status: 'Completed', tags: ['outside'] },
+        { sr: '49', name: 'GETINGE (IMPHAL, HEAD & NECK CANCER HOSPITAL, ACTREC, KOVAI MEDICAL COLLEGE)', loc: 'Pan-India', scope: 'Multi-site institutional medical gas projects', status: 'Completed', tags: ['outside'] },
+        { sr: '50', name: 'SIR J.J. HOSPITAL', loc: 'Mumbai', scope: 'Multiple floor MGPS installation', status: 'Completed', tags: ['mumbai'] },
+        { sr: '51', name: 'NITYANAND ICCU HOSPITAL (10 BEDDED)', loc: 'Mumbai', scope: '10-bed ICCU hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '52', name: 'DR YADAV HOSPITAL (60 BEDDED)', loc: 'Bhiwandi', scope: '60-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '53', name: 'SAI KRIPA HOSPITAL (20 BEDDED)', loc: 'Mumbai', scope: '20-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '54', name: 'NEEL HOSPITAL (30 BEDDED)', loc: 'Mumbai', scope: '30-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '55', name: 'BHUTA CENTRE FOR COLORECTAL DISEASES', loc: 'Mumbai', scope: 'Specialty centre MGPS', status: 'In Progress', tags: ['mumbai', 'wip'] },
+        { sr: '56', name: 'BEU & NFDQCL HOSPITAL', loc: 'Gambia (East Africa)', scope: 'International hospital MGPS installation', status: 'Completed', tags: ['outside'] },
+        { sr: '57', name: 'D Y PATIL (100 BEDDED)', loc: 'Pune', scope: '100-bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '58', name: 'MOTHER & CHILD HOSPITAL (100 BEDDED)', loc: 'Chikhli, Gujarat', scope: '100-bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '59', name: 'SWARA HOSPITAL (45 BEDDED)', loc: 'Mumbai', scope: '45-bed hospital MGPS', status: 'Completed', tags: ['mumbai'] },
+        { sr: '60', name: 'BREACH CANDY HOSPITAL (MAIN RISER JOB)', loc: 'Mumbai', scope: 'Main vertical riser job', status: 'Completed', tags: ['mumbai'] },
+        { sr: '61', name: 'APULKI HOSPITAL (250 BEDDED)', loc: 'Pune', scope: '250-bed hospital MGPS', status: 'Completed', tags: ['outside'] },
+        { sr: '61a', name: 'INDIRA GANDHI HOSPITAL, NEW BUILDING (200 BEDDED)', loc: 'Mumbai', scope: 'New building — 200-bed MGPS', status: 'In Progress', tags: ['mumbai', 'wip'] },
+        { sr: '62', name: 'TATA MEMORIAL HOSPITAL – PLATINUM JUBILEE BUILDING (750 BEDDED)', loc: 'Mumbai', scope: '750-bed Platinum Jubilee Building MGPS', status: 'In Progress', tags: ['mumbai', 'wip'] },
+        { sr: 'Web', name: 'KRANTIVEER MAHATMA JYOTIBA PHULE HOSPITAL', loc: 'Mumbai', scope: 'MGPS & Modular OR — 145 Beds & 6 OTs (medevices.in)', status: 'Completed', tags: ['mumbai'] },
+        { sr: 'Web', name: 'VEDA IVF & UROCARE HOSPITAL', loc: 'India', scope: 'Listed on official website (medevices.in)', status: 'Completed', tags: ['outside'] }
+      ];
+
+      var tbody = document.getElementById('installedTableBody');
+      var countChip = document.getElementById('clientCountChip');
+      var searchInput = document.getElementById('clientSearch');
+      var activeCat = 'all';
+
+      function statusClass(s) {
+        if (s === 'In Progress') return 'st-wip';
+        if (s === 'Order Received') return 'st-order';
+        return 'st-done';
+      }
+
+      function renderTable() {
+        var q = (searchInput.value || '').toLowerCase().trim();
+        var filtered = PROJECTS.filter(function (p) {
+          var catOk =
+            activeCat === 'all' ||
+            (activeCat === 'completed' && p.status === 'Completed') ||
+            (activeCat === 'wip' && p.status !== 'Completed') ||
+            p.tags.indexOf(activeCat) !== -1;
+          if (!catOk) return false;
+          if (!q) return true;
+          return (p.name + ' ' + p.loc + ' ' + p.scope + ' ' + p.status).toLowerCase().indexOf(q) !== -1;
+        });
+
+        countChip.textContent = filtered.length + ' Project' + (filtered.length === 1 ? '' : 's');
+        tbody.innerHTML = filtered.map(function (p, i) {
+          var em = COLORS[i % COLORS.length];
+          return (
+            '<tr>' +
+              '<td class="mono" style="color:var(--ink-soft);font-weight:600;">' + p.sr + '</td>' +
+              '<td><div class="client-name-cell"><span class="hosp-emblem-sm ' + em + '">' + abbr(p.name) + '</span><span>' + p.name + '</span></div></td>' +
+              '<td>' + p.loc + '</td>' +
+              '<td style="color:var(--ink-muted);font-size:0.83rem;">' + p.scope + '</td>' +
+              '<td><span class="status-pill ' + statusClass(p.status) + '">' + p.status + '</span></td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('clientFilterChips').addEventListener('click', function (e) {
+        var b = e.target.closest('.filter-chip');
+        if (!b) return;
+        activeCat = b.getAttribute('data-cat');
+        var all = document.querySelectorAll('#clientFilterChips .filter-chip');
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
+        renderTable();
+      });
+
+      searchInput.addEventListener('input', renderTable);
+      renderTable();
+
+      var h = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function () { h.classList.toggle('scrolled', window.scrollY > 32); }, { passive: true });
+      var t = document.getElementById('navToggle'), nl = document.getElementById('navLinks');
+      t.addEventListener('click', function () { nl.classList.toggle('open'); });
+    })();
+  </script>
+</body>
+</html>
